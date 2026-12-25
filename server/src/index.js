@@ -4,6 +4,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
+import dns from 'node:dns/promises';
 import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import routes from './routes/index.js';
@@ -41,6 +42,7 @@ app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
 
+if (env.mongoDnsServers.length) dns.setServers(env.mongoDnsServers);
 await mongoose.connect(env.mongo);
 console.log('MongoDB connected');
 
