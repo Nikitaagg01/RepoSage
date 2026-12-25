@@ -4,6 +4,7 @@ export const env = {
   port: process.env.PORT || 5000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   mongo: need('MONGODB_URI'),
+  mongoDnsServers: (process.env.MONGODB_DNS_SERVERS || '').split(',').map((server) => server.trim()).filter(Boolean),
   jwt: need('JWT_SECRET'),
   encKey: process.env.ENCRYPTION_KEY || process.env.JWT_SECRET,
   groqKey: process.env.GROQ_API_KEY || '',

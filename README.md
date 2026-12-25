@@ -22,6 +22,7 @@ Open http://localhost:5173, register, click **Connect repository**.
 ```json
 { "fields": [ { "type": "vector", "path": "embedding", "numDimensions": 384, "similarity": "cosine" }, { "type": "filter", "path": "repo" } ] }
 ```
+* If Atlas startup fails with `querySrv ECONNREFUSED`, your configured DNS resolver may not support SRV lookups. Set the optional `MONGODB_DNS_SERVERS` in `server/.env` to a trusted resolver (for example `1.1.1.1`), then restart the server. Multiple resolvers can be comma-separated. Leave it unset to use the system resolver.
 
 ## Project structure
 ```
