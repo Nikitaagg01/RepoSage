@@ -52,6 +52,11 @@ client/src
 `GET/POST /repos`(`/github`, `/zip`) · `GET/DELETE /repos/:id` · `POST /repos/:id/reindex` · `GET /repos/:id/files|file?path=|graph|insights`
 `POST /repos/:id/chat|explain|impact|bug|docs` · `GET /repos/:id/conversations` · `GET/DELETE /conversations/:cid`
 
+## Preview
+<img width="946" height="434" alt="image" src="https://github.com/user-attachments/assets/ada95ac6-566d-4290-8a74-83a8a00d7ae6" />
+<img width="959" height="440" alt="Screenshot 2026-12-25 152147" src="https://github.com/user-attachments/assets/605116fd-79c4-44d8-a148-f7ae14758566" />
+
+
 ## Security notes
 bcrypt (cost 12) · JWT 7d · every repo query is scoped to the owner · zod validation · helmet, CORS, rate limits (global, auth, AI) · GitHub token AES-256-GCM encrypted, never returned · ZIP: only .zip, 50 MB cap, path-traversal and zip-bomb checks, files read as text only – **nothing is ever executed** · `.env`, keys, lockfiles, binaries, node_modules etc. are never indexed · repo content is treated as untrusted data in prompts · API keys live only on the server.
 
